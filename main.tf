@@ -57,8 +57,8 @@ locals {
   region        = coalesce(var.aws_region, split(":", var.connector_arn)[3])
   resource_name = "p0-connector-${var.service}-${var.vpc_id}"
   service_image_tags = {
-    mysql = "sha-49c310f@sha256:3e2372a55ea8a1abc4e53c5e4d4311b4121baff92c23fced61a325f669454c47"
-    pg    = "sha-6809419@sha256:cd1c6b0ccff522a75742167abe16b48673b147d79fa8fed37a5cf95dd0af702d"
+    mysql = "sha-dcc9ac9@sha256:9439366619d89db51c1adff9aa4f0286e516bad734af6e2b319211833196e725"
+    pg    = "sha-dcc9ac9@sha256:2c321993792540c7ae6da742f625fe0386db8d68bb11cec24e57300ac0510c6d"
   }
   docker_image_parts   = split("@", local.service_image_tags[var.service])
   docker_tag_name      = local.docker_image_parts[0]
